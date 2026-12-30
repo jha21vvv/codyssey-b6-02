@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <h1 style="margin-bottom:4px;">단어 목록</h1>
+      <p class="muted" style="margin:0;">
+        전체 {{ total_count }}개 중
+        {% if query %}
+          <strong>"{{ query }}"</strong> 검색 결과 {{ filtered_count }}개
+        {% else %}
+          {{ filtered_count }}개 표시
+        {% endif %}
+      </p>
+    </div>
+    <a class="btn btn-primary" href="/words/new">+ 새 단어 등록</a>
+  </div>
+
+  {% if status_message %}
+    <div class="alert-success" style="margin-top:16px;">{{ status_message }}</div>
+  {% endif %}
+
+  <form class="search-bar" method="get" action="/words">
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      placeholder="단어, 뜻 또는 예문 키워드로 검색하세요..."
+      aria-label="단어 검색"
+    />
+    <button class="btn btn-primary" type="submit">검색</button>
+    {% if query %}
+      <a class="btn btn-secondary" href="/words">초기화</a>
+    {% endif %}
+  </form>
+
+  {% if words %}
+    <ul class="word-list">
+      {% for word in words %}
+        <li class="word-item">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <a class="word-term" href="/words/{{ word.id }}">{{ word.term }}</a>
+              <span class="badge">{{ word.part_of_speech }}</span>
+            </div>
+            <p style="margin:6px 0 4px;">{{ word.meaning }}</p>
+            {% if word.example %}
+              <p class="muted" style="margin:0; font-size:0.9rem;">예문: {{ word.example }}</p>
+            {% endif %}
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div class="muted" style="font-size:0.82rem; margin-bottom:8px;">
+              {{ word.created_at.strftime("%Y-%m-%d %H:%M") }}
+            </div>
+            <a class="btn btn-secondary" href="/words/{{ word.id }}">상세 보기</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div style="text-align:center; padding:36px 16px; border:1px dashed var(--border); border-radius:12px; margin-top:18px;">
+      {% if query %}
+        <p style="margin-top:0; font-weight:700;">"{{ query }}"에 해당하는 단어가 없습니다.</p>
+        <a class="btn btn-secondary" href="/words">전체 목록으로 돌아가기</a>
+      {% else %}
+        <p style="margin-top:0; font-weight:700;">아직 등록된 단어가 없습니다.</p>
+        <p class="muted">첫 번째 학습 단어를 등록해 보세요!</p>
+        <a class="btn btn-primary" href="/words/new">첫 단어 등록하기</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

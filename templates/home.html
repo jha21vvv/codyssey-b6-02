@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h1>나만의 영단어 학습장, VocabBook</h1>
+  <p>
+    VocabBook은 학습하고 싶은 단어와 뜻, 품사, 예문을 체계적으로 기록하고 검색·수정·관리할 수 있는 웹 단어장입니다.
+    모든 데이터는 SQLite 데이터베이스에 안전하게 저장되며, PRG 패턴으로 중복 등록 없이 쾌적하게 학습할 수 있습니다.
+  </p>
+
+  <p class="muted">
+    현재 저장된 단어: <strong>{{ total_words }}개</strong>
+  </p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="/words">단어 목록 보기</a>
+    <a class="btn btn-secondary" href="/words/new">새 단어 등록하기</a>
+  </div>
+</section>
+{% endblock %}

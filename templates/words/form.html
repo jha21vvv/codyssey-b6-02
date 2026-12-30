@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h1>{% if mode == "edit" %}단어 수정{% else %}새 단어 등록{% endif %}</h1>
+  <p class="muted">단어와 뜻은 필수 입력 항목입니다. 예문은 자유롭게 작성할 수 있습니다.</p>
+
+  {% if errors %}
+    <div class="alert-error">
+      <strong>입력 내용을 다시 확인해 주세요:</strong>
+      <ul style="margin:6px 0 0; padding-left:20px;">
+        {% for field, msg in errors.items() %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" action="{{ action_url }}" novalidate>
+    <div class="form-group">
+      <label for="term">단어 (필수) *</label>
+      <input
+        id="term"
+        type="text"
+        name="term"
+        value="{{ form_data.term }}"
+        maxlength="100"
+        placeholder="예: ephemeral"
+        required
+      />
+      {% if errors.get("term") %}
+        <div class="field-error">{{ errors.get("term") }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="part_of_speech">품사</label>
+      <select id="part_of_speech" name="part_of_speech">
+        {% for pos in parts_of_speech %}
+          <option value="{{ pos }}" {% if form_data.part_of_speech == pos %}selected{% endif %}>
+            {{ pos }}
+          </option>
+        {% endfor %}
+      </select>
+      {% if errors.get("part_of_speech") %}
+        <div class="field-error">{{ errors.get("part_of_speech") }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="meaning">뜻 (필수) *</label>
+      <input
+        id="meaning"
+        type="text"
+        name="meaning"
+        value="{{ form_data.meaning }}"
+        maxlength="300"
+        placeholder="예: 수명이 아주 짧은, 덧없는"
+        required
+      />
+      {% if errors.get("meaning") %}
+        <div class="field-error">{{ errors.get("meaning") }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="example">예문 (선택)</label>
+      <textarea
+        id="example"
+        name="example"
+        rows="3"
+        maxlength="1000"
+        placeholder="예: Fashion trends are often ephemeral."
+      >{{ form_data.example }}</textarea>
+      {% if errors.get("example") %}
+        <div class="field-error">{{ errors.get("example") }}</div>
+      {% endif %}
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+      <a class="btn btn-secondary" href="{{ cancel_url }}">취소</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

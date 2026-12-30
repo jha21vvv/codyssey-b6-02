@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  {% if status_message %}
+    <div class="alert-success">{{ status_message }}</div>
+  {% endif %}
+
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <h1 style="margin:0;">{{ word.term }}</h1>
+    <span class="badge">{{ word.part_of_speech }}</span>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-row">
+      <div class="detail-label">단어 번호 (ID)</div>
+      <div>#{{ word.id }}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">단어 (Term)</div>
+      <div><strong>{{ word.term }}</strong></div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">품사 (Part of Speech)</div>
+      <div>{{ word.part_of_speech }}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">뜻 (Meaning)</div>
+      <div>{{ word.meaning }}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-label">예문 (Example)</div>
+      <div>
+        {% if word.example %}
+          {{ word.example }}
+        {% else %}
+          <span class="muted">등록된 예문이 없습니다.</span>
+        {% endif %}
+      </div>
+    </div>
+    <div class="detail-row" style="border-bottom:none; padding-bottom:0;">
+      <div class="detail-label">등록 일시 (Created At)</div>
+      <div>{{ word.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="/words/{{ word.id }}/edit">수정하기</a>
+    <form
+      method="post"
+      action="/words/{{ word.id }}/delete"
+      style="display:inline;"
+      onsubmit="return confirm('정말로 \'{{ word.term }}\' 단어를 삭제하시겠습니까?');"
+    >
+      <button class="btn btn-danger" type="submit">삭제하기</button>
+    </form>
+    <a class="btn btn-secondary" href="/words">목록으로 돌아가기</a>
+  </div>
+</section>
+{% endblock %}
